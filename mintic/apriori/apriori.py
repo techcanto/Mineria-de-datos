@@ -12,3 +12,22 @@ def load_transactions(archivo):
 
 #len(load_transactions("groceries.csv"))
 
+
+
+def support(transactions, itemset): # (datos/tickets, list of sets para comprobar)
+    if len(transactions) == 0:
+        raise ValueError("Agrega una lista con datos")
+
+    total = len(transactions)
+    contador = 0
+    objetivo = set(itemset)
+
+    for ticket in transactions:
+      if objetivo.issubset(ticket):
+        contador += 1
+            
+    return contador / total
+
+
+#datos = load_transactions("groceries.csv")
+#support(datos, {'yogurt', 'coffee', 'tropical fruit'})
